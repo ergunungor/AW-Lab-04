@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Ergün Üngör">
+    <meta name="description" content="Inventory management system for Lab 04">
+    <title>GoalPost - Inventory Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <script src="assets/js/script.js" async></script>
+    <script src="assets/js/inventory.js" async></script>
+</head>
+
+<body>
+    <header></header>
+    <main class="container">
+        <h2>Gestión de productos</h2>
+        <form action="#" name="product">
+            <div class="grid">
+                <div>
+                    <label for="name">Product Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Product Name">
+
+                    <label for="image">Product Image</label>
+                    <input type="url" id="image" name="image" placeholder="Product Image URL">
+
+                    <label for="price">Price</label>
+                    <input type="number" id="price" name="price" value="0" placeholder="Price">
+
+                    <label for="stock">Quantity</label>
+                    <input type="number" id="stock" name="stock" value="0" required placeholder="Quantity">
+                </div>
+                <div>
+                    <button type="button" class="contrast"
+                        onclick="updateInventory(getProduct()); refreshTable(inventory);">Add/Update</button>
+                    <button type="reset" class="contrast">Reset</button>
+                </div>
+            </div>
+        </form>
+
+        <h2>Inventario de productos</h2>
+        <div class="grid">
+            <button class="contrast" onclick="refreshTable(inventory)">Refresh</button>
+            <button class="contrast outline" onclick="serializeInventory('labo04');">Export</button>
+            <button class="contrast outline"
+                onclick="deserializeInventory('labo04'); refreshTable(inventory);">Import</button>
+        </div>
+
+        <figure class="overflow-auto">
+            <table class="striped">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Imagen</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory"></tbody>
+            </table>
+        </figure>
+    </main>
+
+    <footer class="container-fluid">
+        <p>&copy; 2026. Ergün Üngör. <i>Aplicaciones Web. Grado en Ingeniería Informática (Universidad de León).</i></p>
+    </footer>
+
+    <script>
+        // Sayfa yüklendiğinde envanteri ekrana basar
+        window.onload = () => { refreshTable(inventory); };
+    </script>
+</body>
